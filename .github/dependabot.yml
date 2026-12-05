@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Opens a pull request when an action a workflow pins, including the MI-24 conformance Action, publishes a release.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  # Opens a pull request when the pinned MI-24 conformance corpus publishes a release.
+  - package-ecosystem: "pip"
+    directory: "/.github/mi24"
+    schedule:
+      interval: "weekly"
