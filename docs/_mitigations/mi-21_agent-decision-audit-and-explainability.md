@@ -53,6 +53,8 @@ Effective agent decision auditing requires comprehensive coverage of the complet
 * **Real-time Decision Tracking**: Capture decision information as it occurs rather than relying on post-hoc reconstruction.
 * **Cross-Session Correlation**: Enable correlation of related decisions across multiple agent sessions and interactions.
 * **Tamper-Evident Logging**: Implement cryptographic protection and integrity validation for audit logs to prevent tampering.
+* **Records from a Party Other Than the Agent**: A tamper-evident log written by the agent, or by the agent's own platform, shows that the record was not altered, not that it is accurate: it is the account of the party whose behaviour is in question. For high-impact actions (payments, external communications, destructive changes), obtain a record of the effect from a party other than the agent, such as the tool, the API gateway or the payment provider, signed with a key the agent's platform does not hold.
+* **Checking Records Against the Authorization**: Keeping a record is not the same as checking it. To detect authorization bypass (RI-24), recorded actions should be checked against the authorization chain that applied when each action took effect. See section 7.
 
 ---
 
@@ -97,6 +99,7 @@ Organizations should adopt decision audit and explainability controls appropriat
   * Detailed decision reasoning documentation including logical flow and decision trees
   * Complete contextual information capture (customer, business, risk, temporal context)
   * Cryptographic protection and tamper-evident logging
+  * For high-impact actions, a record of each effect from a party other than the agent, checked against the authorization chain (section 7)
   * Full regulatory compliance integration
   * Real-time monitoring and anomaly detection
 
@@ -227,6 +230,26 @@ The following sections provide detailed implementation guidance primarily for Ti
   * **Customer Communication**: Enable customer service teams to explain agent decisions to customers when requested.
   * **Audit Committee Reporting**: Generate appropriate reports for audit committees and board oversight.
 
+### 7. Checking Recorded Actions Against the Authorization (RI-24)
+
+RI-24 concerns actions taken outside what was authorized. An audit trail mitigates it only if the recorded actions are checked against the authorization, after the fact, by a party who does not have to trust the agent's own account.
+
+* **Authorization Chain Capture**:
+  * **Mandate**: Record what the principal authorized: actions, resources, limits (for example, an amount per payment), and validity period.
+  * **Delegations**: Where an agent delegates to another agent or service, record each delegation, so it can be checked that each step narrows, and never widens, what was authorized before it.
+  * **Approvals**: Where a human approves specific terms (an amount, a payee, a revision of an order), bind the approval to those exact terms, so it cannot be applied to changed ones.
+  * **Revocation and Status**: Record when any authorization was revoked or ended, so each action can be judged at the time it took effect, not only when it was requested.
+
+* **Three Outcomes, Not Two**: Checking a recorded action against its authorization chain gives one of three results:
+  * **Within authority**: the independent record of the effect falls within every link of the chain.
+  * **Outside authority**: the record shows the effect exceeded the authorization, naming the rule broken and the first party whose record departed from it.
+  * **Not established**: a record needed to decide is missing, for example the executing party's record of the effect, or the status of an authorization at that time. The result names the missing record.
+  * "Not established" should never be treated as compliant. Audit programmes most often fail here: an absent or agent-only record is read as an absence of problems.
+
+* **Financial Services Example**: An agent pays a merchant under a customer's mandate. If only the merchant's record of the charge exists, the result is "not established": the merchant is a party to any dispute, and its figure is not independent of it. The payment provider's record of the same charge, naming the amount and who was paid, establishes it. This case comes from the OpenID Foundation AI Identity Management agentic commerce use case.
+
+* **Unknown Outcomes and Retries**: If a call's outcome is unknown (for example, a lost response) and the agent retries, the retry is checked as a separate action, and the first attempt stays "not established" until the executing party's record of it is present. A successful retry does not settle the first attempt.
+
 ---
 
 ## Challenges and Considerations
@@ -262,3 +285,4 @@ Implementing comprehensive agent decision audit and explainability provides esse
 * [Regulation (EU) 2024/1689 Article 12 - Record-keeping](https://artificialintelligenceact.eu/article/12/)
 * [Regulation (EU) 2024/1689 Article 26 - Obligations of Deployers](https://artificialintelligenceact.eu/article/26/)
 * [Regulation (EU) 2024/1689 Article 72 - Post-Market Monitoring](https://artificialintelligenceact.eu/article/72/)
+* [Agentic Mandate Evidence Protocol (AMEP), IETF individual Internet-Draft](https://datatracker.ietf.org/doc/draft-stafordtituss-agentic-mandate-evidence/): one open specification for checking recorded agent actions against their authorization chain, with conformance test cases for the outcomes in section 7
