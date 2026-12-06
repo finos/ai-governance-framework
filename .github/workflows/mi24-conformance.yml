@@ -35,7 +35,7 @@ jobs:
       - name: Every member reaches its expected verdict under the reference reader
         run: agent-evidence-vectors --corpus vectors-agent-audit-record
       - name: Replay the corpus through the Action, as an implementer's verifier would be
-        uses: probityai/agent-evidence-vectors@v0.40.0
+        uses: probityai/agent-evidence-vectors@v0.41.0
         with:
           corpus: vectors-agent-audit-record
           verifier: python -m agent_evidence_vectors.auditrecord --json
