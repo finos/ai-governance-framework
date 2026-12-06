@@ -154,4 +154,4 @@ A decision may be granted ahead of time for a bounded class of actions rather th
 * [OWASP LLM06:2025 - Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
 * [NIST SP 800-53 Rev. 5 - AC-5 Separation of Duties](https://csrc.nist.gov/Projects/risk-management/sp800-53-controls/release-search#!/control?version=5.1&number=AC-5)
 * [NIST SP 800-53 Rev. 5 - AU-10 Non-repudiation](https://csrc.nist.gov/Projects/risk-management/sp800-53-controls/release-search#!/control?version=5.1&number=AU-10)
-* [Agent Delegation-of-Authority (A-DoA) Framework: Autonomy Tiers, Runtime Suspension Triggers (ST-01..ST-05), and Decision-Record JSON Schema (CC BY 4.0, DOI: 10.5281/zenodo.23275115)](https://doi.org/10.5281/zenodo.23275115)
+* [Agent Delegation-of-Authority (A-DoA) Framework: Autonomy Tiers, Runtime Suspension Triggers (ST-01..ST-05), and Decision-Record JSON Schema (CC BY 4.0, Concept DOI: 10.5281/zenodo.23275113)](https://doi.org/10.5281/zenodo.23275113)
