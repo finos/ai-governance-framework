@@ -1,0 +1,42 @@
+name: MI-24 decision record conformance
+
+on:
+  push:
+    paths:
+      - ".github/workflows/mi24-conformance.yml"
+      - ".github/mi24/requirements.txt"
+      - "docs/_mitigations/mi-24_human-in-the-loop-action-approval-gate.md"
+  pull_request:
+    paths:
+      - ".github/workflows/mi24-conformance.yml"
+      - ".github/mi24/requirements.txt"
+      - "docs/_mitigations/mi-24_human-in-the-loop-action-approval-gate.md"
+
+permissions:
+  contents: read
+
+jobs:
+  audit-record-vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the pinned corpus
+        run: python -m pip install -r .github/mi24/requirements.txt
+      - name: Check the mi-24 text names the release this workflow pins
+        run: |
+          release="$(sed -n 's/^agent-evidence-vectors==//p' .github/mi24/requirements.txt)"
+          mi24=docs/_mitigations/mi-24_human-in-the-loop-action-approval-gate.md
+          grep -qF "agent-evidence-vectors==${release}" "$mi24"
+          grep -qF "probityai/agent-evidence-vectors@v${release}" "$mi24"
+          grep -qF "probityai/agent-evidence-vectors@v${release}" .github/workflows/mi24-conformance.yml
+      - name: Every member reaches its expected verdict under the reference reader
+        run: agent-evidence-vectors --corpus vectors-agent-audit-record
+      - name: Replay the corpus through the Action, as an implementer's verifier would be
+        uses: probityai/agent-evidence-vectors@v0.41.0
+        with:
+          corpus: vectors-agent-audit-record
+          verifier: python -m agent_evidence_vectors.auditrecord --json
+          artifact-name: mi24-audit-record-report
