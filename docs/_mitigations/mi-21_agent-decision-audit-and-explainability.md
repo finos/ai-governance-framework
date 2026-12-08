@@ -247,8 +247,14 @@ RI-24 concerns actions taken outside what was authorized. An audit trail mitigat
   * "Not established" should never be treated as compliant. Audit programmes most often fail here: an absent or agent-only record is read as an absence of problems.
 
 * **Financial Services Example**: An agent pays a merchant under a customer's mandate. If only the merchant's record of the charge exists, the result is "not established": the merchant is a party to any dispute, and its figure is not independent of it. The payment provider's record of the same charge, naming the amount and who was paid, establishes it. This case comes from the OpenID Foundation AI Identity Management agentic commerce use case.
+  * **Reconciling the merchant's, the provider's and the settlement records**: correlate the records by a shared transaction reference. Compare each record's amount, currency, beneficiary, status and time against the authorization, not only against each other.
+  * **Legitimate differences**: processing fees, currency conversion, partial captures and settlement adjustments are recorded with their reason, and checked against the authorization, including whether its limits are stated before or after such adjustments.
+  * **Unexplained differences, or a missing record**: the result stays "not established", naming the record or the explanation that is missing.
+  * **Authenticated excess**: a record from a party other than the agent showing an amount or a beneficiary outside the authorization makes the result "outside authority".
 
 * **Unknown Outcomes and Retries**: If a call's outcome is unknown (for example, a lost response) and the agent retries, the retry is checked as a separate action, and the first attempt stays "not established" until the executing party's record of it is present. A successful retry does not settle the first attempt.
+  * **Resolving the first attempt**: an authoritative status lookup with the executing party, on the transaction reference or idempotency key, can settle it. If that party's signed answer says no transaction was created, the first attempt is a confirmed failure, not an unresolved one. If it says a transaction was created, the first attempt is checked like any other action.
+  * **The retry stays separate**: it is still recorded and checked as its own action, whatever the lookup shows. Where the lookup can't be made, the first attempt stays "not established", and it should still count against limits (for example, an amount per day) until it is resolved.
 
 ---
 
