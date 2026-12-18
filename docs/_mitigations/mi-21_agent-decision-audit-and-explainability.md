@@ -253,8 +253,8 @@ RI-24 concerns actions taken outside what was authorized. An audit trail mitigat
   * **Authenticated excess**: a record from a party other than the agent showing an amount or a beneficiary outside the authorization makes the result "outside authority".
 
 * **Unknown Outcomes and Retries**: If a call's outcome is unknown (for example, a lost response) and the agent retries, the retry is checked as a separate action, and the first attempt stays "not established" until the executing party's record of it is present. A successful retry does not settle the first attempt.
-  * **Resolving the first attempt**: an authoritative status lookup with the executing party, on the transaction reference or idempotency key, can settle it. If that party's signed answer says no transaction was created, the first attempt is a confirmed failure, not an unresolved one. If it says a transaction was created, the first attempt is checked like any other action.
-  * **The retry stays separate**: it is still recorded and checked as its own action, whatever the lookup shows. Where the lookup can't be made, the first attempt stays "not established", and it should still count against limits (for example, an amount per day) until it is resolved.
+  * **Resolving the first attempt**: an authoritative status lookup with the executing party, on the transaction reference or idempotency key, can settle it. If that party's signed answer says no transaction was created and the original submission can no longer create one, the first attempt is a confirmed failure, not an unresolved one. If it says a transaction was created, the first attempt is checked like any other action.
+  * **The retry stays separate**: it is still recorded and checked as its own action, whatever the lookup shows. Where the lookup can't be made or leaves the outcome unresolved, the first attempt stays "not established", and it should still count against limits (for example, an amount per day) until it is resolved.
 
 ---
 
