@@ -22,6 +22,7 @@ related_mitigations:
   - mi-4
   - mi-5
   - mi-11
+  - mi-26
 
 data_classifications:
   - name: PHI_Other_Personal_Data
@@ -136,3 +137,8 @@ This use case processes **Sensitive Financial Data** across a multi-year client 
 **Explainability and Fiduciary Transparency:** Wealth management requires clear justification for every recommendation under [Lack of Explainability](/risks/ri-17_lack-of-explainability/) constraints. Clients and regulators must understand why the agent rejected certain opportunities or deviated from standard portfolio theory, necessitating comprehensive audit trails and reasoning documentation.
 
 **Non-Deterministic Behavior:** Investment decisions must be reproducible for compliance audits. [Non-Deterministic Behaviour](/risks/ri-6_non-deterministic-behaviour/) in the dual-loop system could produce different recommendations for identical market conditions and constraints, undermining client trust and regulatory defensibility.
+
+**Regulatory Compliance and Oversight:** This agent places trades, rebalances portfolios, harvests tax losses, and writes to clients,
+reaching across brokerage accounts and custodians on each client's behalf. Every action answers to a different rulebook, which makes
+[Regulatory Compliance and Oversight](/risks/ri-22_regulatory-compliance-and-oversight/) a standing concern. A complete inventory of the agent's external actions, mapped to the obligations each one triggers under GDPR, MiFID II, and related regimes, keeps the compliance picture current. Trades above a threshold the deployer sets need human confirmation, and the inventory gets refreshed whenever a new tool or custodian is connected.
+

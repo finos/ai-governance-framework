@@ -19,6 +19,7 @@ related_mitigations:
   - mi-1
   - mi-4
   - mi-5
+  - mi-26
 
 data_classifications:
   - name: Customer_PII_Data
@@ -108,3 +109,8 @@ This use case processes **Sensitive Financial Data** — data that can identify 
 **Explainability:** Credit decisions require clear justification for regulatory compliance and customer transparency. The agent faces [Lack of Explainability](/risks/ri-17_lack-of-explainability/) challenges inherent to LLMs, necessitating comprehensive documentation of the reasoning process and references to specific source documents that support each rating.
 
 **Data Quality:** Credit risk models depend on accurate, current financial data. [Data Quality and Drift](/risks/ri-19_data-quality-and-drift/) risks emerge from outdated information, inconsistent document formats, and changing business conditions that may not be reflected in training data or retrieval sources.
+
+**Regulatory Compliance and Oversight:** This agent queries credit bureaus, calls scoring models, generates reports, and issues
+adverse-action notices, touching applicant and co-applicant data across bureau APIs, core banking, and the document store. Each of those actions carries its own obligations, which is where [Regulatory Compliance and Oversight](/risks/ri-22_regulatory-compliance-and-oversight/) exposure builds up. Keeping a complete inventory of the agent's external actions
+and mapping each one to the requirements it triggers keeps that exposure visible and managed. The adverse-action decision stays with a
+human reviewer who confirms it before anything goes to the applicant.
