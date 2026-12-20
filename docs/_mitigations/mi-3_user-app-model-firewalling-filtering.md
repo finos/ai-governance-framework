@@ -57,7 +57,7 @@ Implementing monitoring and filtering capabilities allows for the detection and 
     * **Reputational Protection:** Detect and block inappropriate or offensive language that an attacker might have forced the LLM to generate, thereby safeguarding the organization's reputation.
     * **Secure Data Handling:** Ensure that data anonymized for processing (e.g., user queries) is not inadvertently re-identified in the output in a way that exposes sensitive information. If re-identification is a necessary function, it must be handled securely.
 
-These filtering mechanisms can be enhanced by monitoring the size of queries and responses, as detailed in [CT-8 QoS/Firewall/DDoS prevention](#CT-8). Unusually large data packets could be part of a [Denial of Wallet attack](#ri-7) (excessive resource consumption) or an attempt to destabilize the LLM to expose private training data.
+These filtering mechanisms can be enhanced by monitoring the size of queries and responses, as detailed in [MI-8 Quality of Service (QoS) and DDoS Prevention](#mi-8). Unusually large data packets could be part of a [Denial of Wallet attack](#ri-7) (excessive resource consumption) or an attempt to destabilize the LLM to expose private training data.
 
 Ideally, all interactions between AI system components—not just user and LLM communications—should be monitored, logged, and subject to automated safety mechanisms. A key principle is to implement filtering at information boundaries, especially where data crosses trust zones or system components.
 
