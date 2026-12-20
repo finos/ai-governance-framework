@@ -118,7 +118,7 @@ Implementing an effective human feedback loop involves careful design of the mec
 * **Benefits for Control:** RLHF can significantly improve model safety, reduce the generation of harmful or biased content, and enhance the model's ability to follow instructions faithfully. 
 
 ### 5. Integration with "LLM-as-a-Judge" Concepts
-* **Context:** As organizations explore using LLMs to evaluate the outputs of other LLMs ("LLM-as-a-Judge" - see [CT-15](./ct-15.md)), human feedback loops remain essential.
+* **Context:** As organizations explore using LLMs to evaluate the outputs of other LLMs ("LLM-as-a-Judge" - see [MI-15](#mi-15)), human feedback loops remain essential.
 * **Application:** Implement mechanisms for humans (especially SMEs) to provide quantitative and qualitative feedback on the judgments made by these LLM judges.
 * **Benefits:** This allows for:
     * Comparison of feedback quality and consistency between human SMEs and LLM judges.
