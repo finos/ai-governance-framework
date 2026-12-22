@@ -15,7 +15,7 @@ title RAG System Architecture
 Person(user, "User", "Performs queries against RAG system")
 
 Enterprise_Boundary(org, "Organization") {
-    Container(tests, "Tests", "Test Suite", "System validation\nRI-5, RI-6, RI-11, RI-14")
+    Container(tests, "Tests", "Test Suite", "System validation\nRI-5, RI-6, RI-14")
     
     System_Boundary(data_proc, "A) RAG Knowledge base preparation\nData Processing Environment\n(Internal OnPrem/Cloud)") {
         ContainerDb(pks, "Private Knowledge Data Source", "Database", "Raw organizational data\nRI-19, RI-23")
@@ -32,9 +32,9 @@ Enterprise_Boundary(org, "Organization") {
     
     System_Boundary(inference, "Inference Environment (SaaS)") {
         Container(emb_endpoint, "Embeddings Endpoint", "API", "Generates embeddings\nRI-1, RI-7, RI-8, RI-22")
-        ContainerDb(emb_model, "Embeddings Model", "ML Model Store", "Text embedding model weights/data\nRI-5, RI-6, RI-8, RI-11, RI-16")
+        ContainerDb(emb_model, "Embeddings Model", "ML Model Store", "Text embedding model weights/data\nRI-5, RI-6, RI-8, RI-16")
         Container(inf_endpoint, "Inference Endpoint", "API", "Handles inference requests\nRI-1, RI-7, RI-8, RI-22")
-        ContainerDb(llm_model, "LLM Model", "ML Model Store", "Large language model weights/data\nRI-4, RI-5, RI-6, RI-8, RI-11, RI-16, RI-17")
+        ContainerDb(llm_model, "LLM Model", "ML Model Store", "Large language model weights/data\nRI-4, RI-5, RI-6, RI-8, RI-16, RI-17")
     }
     
     ' Layout positioning hints

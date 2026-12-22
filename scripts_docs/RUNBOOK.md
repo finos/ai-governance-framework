@@ -18,11 +18,6 @@ python scripts/dl_eu-ai-act.py
 python scripts/dl_ffiec-itbooklets.py --yml
 ```
 
-### `docs/_data/iso-42001.yml`
-```bash
-python scripts/dl_iso-42001.py
-```
-
 ### `docs/_data/nist-ai-600-1.yml`
 ```bash
 python scripts/dl_nist-pdfs.py --document ai-600-1 --leafs
