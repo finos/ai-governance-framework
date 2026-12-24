@@ -18,7 +18,7 @@ nist-sp-800-53r5_references:
   - au-2  # AU-2 Event Logging
   - au-3  # AU-3 Content Of Audit Records
   - au-6  # AU-6 Audit Record Review, Analysis, And Reporting
-  - ca-7  # CA-7 Authorization
+  - ca-7  # CA-7 Continuous Monitoring
 mitigates:
   - ri-24  # Agent Action Authorization Bypass
   - ri-25  # Tool Chain Manipulation and Injection
