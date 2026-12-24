@@ -14,7 +14,7 @@ nist-sp-800-53r5_references:
   - ac-20  # AC-20 Use Of External Systems
   - au-13  # AU-13 Monitoring For Information Disclosure
   - ca-3   # CA-3 Information Exchange
-  - ca-7   # CA-7 Authorization
+  - ca-7   # CA-7 Continuous Monitoring
   - ir-4   # IR-4 Incident Handling
   - ir-9   # IR-9 Information Spillage Response
   - mp-6   # MP-6 Media Sanitization
