@@ -10,7 +10,7 @@ iso-42001_references:
   - A-4-2    # ISO 42001: Resource documentation
 nist-sp-800-53r5_references:
   - ac-2  # AC-2 Account Management
-  - ca-7  # CA-7 Authorization
+  - ca-7  # CA-7 Continuous Monitoring
   - ir-4  # IR-4 Incident Handling
   - sc-5  # SC-5 Denial-of-service Protection
   - sc-6  # SC-6 Resource Availability
