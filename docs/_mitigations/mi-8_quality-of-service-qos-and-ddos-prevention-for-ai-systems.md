@@ -16,7 +16,7 @@ nist-sp-800-53r5_references:
   - si-10  # SI-10 Information Input Validation
   - si-13  # SI-13 Predictable Failure Prevention
   - ir-4   # IR-4 Incident Handling
-  - ca-7   # CA-7 Authorization
+  - ca-7   # CA-7 Continuous Monitoring
 mitigates:
   - ri-7  # Availability of Foundational Model
 related_mitigations:

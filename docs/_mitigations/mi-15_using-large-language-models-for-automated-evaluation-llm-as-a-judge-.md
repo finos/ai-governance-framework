@@ -10,7 +10,7 @@ iso-42001_references:
   - A-6-2-6  # ISO 42001: AI system operation and monitoring
 nist-sp-800-53r5_references:
   - ca-2   # CA-2 Control Assessments
-  - ca-7   # CA-7 Authorization
+  - ca-7   # CA-7 Continuous Monitoring
   - au-6   # AU-6 Audit Record Review, Analysis, And Reporting
   - ra-10  # RA-10 Threat Hunting
   - sa-11  # SA-11 Developer Testing And Evaluation

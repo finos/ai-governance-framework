@@ -14,7 +14,7 @@ eu-ai-act_references:
   - c3-s2-a14  # III.S2.A14: Human Oversight
   - c9-s1-a72  # IX.S1.A72: Post-Market Monitoring by Providers and Post-Market Monitoring Plan for High-Risk AI Systems
 nist-sp-800-53r5_references:
-  - ca-7   # CA-7 Authorization
+  - ca-7   # CA-7 Continuous Monitoring
   - ir-6   # IR-6 Incident Reporting
   - pm-26  # PM-26 Complaint Management
   - ra-5   # RA-5 Vulnerability Monitoring And Scanning

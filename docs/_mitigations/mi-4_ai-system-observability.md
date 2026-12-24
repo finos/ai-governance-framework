@@ -15,7 +15,7 @@ nist-sp-800-53r5_references:
   - au-6   # AU-6 Audit Record Review, Analysis, And Reporting
   - au-11  # AU-11 Audit Record Retention
   - au-12  # AU-12 Audit Record Generation
-  - ca-7   # CA-7 Authorization
+  - ca-7   # CA-7 Continuous Monitoring
   - ir-4   # IR-4 Incident Handling
   - ir-5   # IR-5 Incident Monitoring
   - ra-10  # RA-10 Threat Hunting

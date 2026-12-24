@@ -17,7 +17,7 @@ nist-sp-800-53r5_references:
   - ac-21  # AC-21 Information Sharing
   - au-2   # AU-2 Event Logging
   - au-6   # AU-6 Audit Record Review, Analysis, And Reporting
-  - ca-7   # CA-7 Authorization
+  - ca-7   # CA-7 Continuous Monitoring
   - ca-8   # CA-8 Penetration Testing
   - si-4   # SI-4 System Monitoring
   - si-7   # SI-7 Software, Firmware, And Information Integrity
