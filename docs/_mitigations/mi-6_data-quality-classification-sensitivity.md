@@ -17,7 +17,7 @@ nist-sp-800-53r5_references:
   - ac-16  # AC-16 Security And Privacy Attributes
   - at-2   # AT-2 Literacy Training And Awareness
   - at-3   # AT-3 Role-based Training
-  - ca-7   # CA-7 Authorization
+  - ca-7   # CA-7 Continuous Monitoring
   - cm-13  # CM-13 Data Action Mapping
   - pm-11  # PM-11 Mission And Business Process Definition
   - pm-22  # PM-22 Personally Identifiable Information Quality Management
