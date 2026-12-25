@@ -49,7 +49,6 @@ uk-regulations_references:
   - ico-guidance-ai-data-protection # ICO AI guidance covers security, minimisation and reuse controls
   - ico-ai-data-protection-toolkit # Toolkit supports AI privacy risk assessment for retrieval stores
 related_risks:
-related_risks:
   - ri-1  # Information Leaked To Hosted Model
   - ri-9  # Data Poisoning
 iosco-supervisory-toolkit_references:
