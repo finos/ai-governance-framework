@@ -41,6 +41,8 @@ related_mitigations:
 - mi-8
 ```
 
+`scripts/validate-front-matter.py` checks in CI that these entries exist.
+
 ## Numbering Convention
 - The `risk-id.html` and `mitigation-id.html` templates show each item's ID from its `sequence`, padded to two digits.
   - Risks use the format `RI-<NN>`, for example `RI-04` for `ri-4_*.md`.

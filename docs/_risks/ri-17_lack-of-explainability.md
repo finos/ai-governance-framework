@@ -35,7 +35,6 @@ canada-regulations_references:
   - iosco-fr-02-2026       # IOSCO Toolkit — disclosure / AI transparency
 owasp-asi_references:
   - asi09-2026  # ASI09: Human-Agent Trust Exploitation
-related_risks:
 uk-regulations_references:
   # Explainability for consumer outcomes and regulated advice
   - fca-ai-approach-2024 # FCA AI approach stresses accountability and explainability expectations

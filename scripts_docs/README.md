@@ -46,6 +46,12 @@ This directory contains scripts for downloading external references, processing 
    - Checks that files follow expected naming patterns.
    - Usage: `./lint-check`
 
+## validate-front-matter.py
+   - Checks the YAML front matter of risks, mitigations and use cases for keys swallowed by a comment, duplicate keys, and `related_risks`, `related_mitigations` and `mitigates` entries that don't exist.
+   - Runs in CI when one of these pages changes.
+   - Requires: `pip install PyYAML`
+   - Usage: `python validate-front-matter.py` (or pass the paths of the pages to check)
+
 ---
 
 ## Legacy Scripts

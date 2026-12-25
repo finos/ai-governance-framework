@@ -11,3 +11,13 @@ repos:
         language: system
         files: ^docs/_data/references/.*\.yml$
         pass_filenames: false
+      - id: validate-front-matter
+        name: Validate front matter
+        description: >
+          Checks risk, mitigation and use case pages for front matter keys
+          swallowed by a comment, duplicate keys, and links to pages that
+          do not exist.
+        entry: python scripts/validate-front-matter.py
+        language: system
+        files: ^docs/_(risks|mitigations|usecases)/.*\.md$
+        pass_filenames: false
