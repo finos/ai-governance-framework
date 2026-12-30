@@ -102,19 +102,20 @@ Sometimes one person must approve many similar actions together, for example a f
 A batch approval is one human decision for a fixed list of items the approver has reviewed. Unlike a standing approval, it covers only those listed items, each resolved before the decision.
 
 * **Bind the decision to the list:** Calculate each item's `resolved_action_digest` as for a single action. Then calculate a `batch_digest` (SHA-256 over the RFC 8785 bytes of `item_count` and the ordered item digests). The approver approves the `batch_digest`, so no item can be added, removed or reordered later.
-* **Release one item at a time:** Before releasing an item, recalculate its digest. Release it only if it is on the list and not already released. Anything else is refused and needs a fresh approval.
+* **Release one item at a time:** Before releasing an item, recalculate its digest. Release it only if it is on the list and has not been released under this or any earlier version of the batch. An item that is `outcome-unknown` in an earlier version is refused until its result is confirmed. Anything else is refused and needs a fresh approval.
+* **Track items by position:** Two rows can resolve to the same action, for example two equal payments to the same payee, and so share a `resolved_action_digest`. Track release by the item's position in the approved list, not by digest alone, and record that position with the item.
 * **Recheck each item before release:** Account status, limits and policy version can change mid-run, so check them per item, as for a single action.
 * **What the approver sees:** Show the total `item_count`, items grouped by operation and target, and the full list for checking, not a sample. If the full list cannot be shown, refuse the batch. Policy may cap `item_count` and keep some actions, like irreversible transfers, out of batches.
 * **If the approval stops being valid midway:** If it is revoked, expires, or a policy change cancels it, refuse every remaining item and record each one. Executed items stay executed, with the batch version they ran under.
-* **Records:** Each item gets its own decision record (item digest, `batch_digest`, state, timestamps). A batch summary counts items per state. This uses the existing states plus one new state, `not-released`.
+* **Records:** Each item gets its own decision record (item position, item digest, `batch_digest`, state, timestamps). A batch summary counts items per state. This uses the existing states plus one new state, `not-released`.
 
 **Worked example.** An agent prepares 214 escrow and payee updates from a lender's bulk file. One authorised approver releases them with a single batch decision.
 
 * **Item A goes through.** It is on the list, passes the checks, posts once, and is recorded as `executed` under batch version 1.
-* **Item B's payee changes after approval.** Its digest no longer matches, so it is refused. As per policy, this cancels the approval for all unreleased items, which are recorded as `not-released`, and the team prepares batch version 2 for fresh approval. A stays `executed` under version 1.
+* **Item B's payee changes after approval.** Its digest no longer matches, so the system refuses it and records it as `cancelled` with reason `digest-mismatch`. It is not recorded as `rejected`, because `ST-02` counts human rejections and a bad upstream file should not look like approvers pushing back. As per policy, this cancels the approval for all unreleased items, which are recorded as `not-released`, and the team prepares batch version 2 for fresh approval. A stays `executed` under version 1.
 * **Item C times out.** It was sent, but no result came back, so nobody knows if it was applied. Its digest is still on the list, so a digest check alone would let it go again. C moves to `outcome-unknown`, is never retried automatically, and stays out of version 2 until someone confirms its result in the system of record.
 
-Version 1 summary: 120 `executed`, 1 `rejected`, 1 `outcome-unknown`, 92 `not-released`.
+Version 1 summary: 120 `executed`, 1 `cancelled` (`digest-mismatch`), 1 `outcome-unknown`, 92 `not-released`.
 
 * **Limits:** A batch approval shows the approver had the full list in front of them. It does not prove they read every item. Apply the oversight pattern needed for the riskiest item in the batch.
 
