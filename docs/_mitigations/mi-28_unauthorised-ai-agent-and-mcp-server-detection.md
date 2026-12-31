@@ -139,7 +139,7 @@ Destinations should be compared with the approved inventory:
 - Match on host and path where the path is visible, since one host can serve several MCP servers.
 - Where the MI-20 tier in use requires a central proxy, treat a direct MCP connection that bypasses it as a finding, even if the server itself is approved.
 
-Network records need the time, source host, destination host and path, response status, MCP headers and inventory result, not message bodies or `Authorization` headers. `Mcp-Name` can contain resource URIs such as file paths, and `Mcp-Param-*` headers carry the tool argument values that a server marks for mirroring, so these should be masked or dropped where they may hold sensitive data. Both can be Base64-encoded, so decode them before matching or masking.
+Network records need the time, source host, destination host and path, response status, MCP headers and inventory result and the approval or exception it was checked against, not message bodies or `Authorization` headers. `Mcp-Name` can contain resource URIs such as file paths, and `Mcp-Param-*` headers carry the tool argument values that a server marks for mirroring, so these should be masked or dropped where they may hold sensitive data. Both can be Base64-encoded, so decode them before matching or masking.
 
 The absence of MCP headers does not show that MCP is not in use. Clients on the older HTTP+SSE transport do not send them, a client can omit them, and they are not visible where TLS is not inspected.
 
@@ -156,7 +156,7 @@ Findings should be prioritised based on:
 - The sensitivity of affected systems and data.
 - The confidence of the available detection evidence.
 
-Security teams should investigate findings against existing approvals and documented exceptions.
+Security teams should investigate findings against existing approvals and documented exceptions. Compare each observation with the approval or exception in force when it was observed, not when it is reviewed. Keep the observation time and the scope and validity dates of the approval or exception used in triage with the finding, including one that had expired.
 
 For confirmed unauthorized deployments, the response should:
 
