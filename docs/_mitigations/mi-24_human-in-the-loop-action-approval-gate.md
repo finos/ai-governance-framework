@@ -107,6 +107,7 @@ A batch approval is one human decision for a fixed list of items the approver ha
 * **Recheck each item before release:** Account status, limits and policy version can change mid-run, so check them per item, as for a single action.
 * **What the approver sees:** Show the total `item_count`, items grouped by operation and target, and the full list for checking, not a sample. If the full list cannot be shown, refuse the batch. Policy may cap `item_count` and keep some actions, like irreversible transfers, out of batches.
 * **If the approval stops being valid midway:** If it is revoked, expires, or a policy change cancels it, refuse every remaining item and record each one. Executed items stay executed, with the batch version they ran under.
+* **Record the batch decision itself:** When the approver decides, write one record with the `batch_digest`, batch version, approver, decision and time. Where independent time evidence is used, timestamp this record before the first item is released. A timestamp on the list alone shows that the list existed, not that anyone approved it. Each new version of the batch is a fresh approval and needs its own record.
 * **Records:** Each item gets its own decision record (item position, item digest, `batch_digest`, state, timestamps). A batch summary counts items per state. This uses the existing states plus one new state, `not-released`.
 
 **Worked example.** An agent prepares 214 escrow and payee updates from a lender's bulk file. One authorised approver releases them with a single batch decision.
